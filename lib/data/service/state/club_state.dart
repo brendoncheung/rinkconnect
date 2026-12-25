@@ -147,6 +147,13 @@ class ClubState {
     return null;
   }
 
+  /// The event a slot belongs to — how a signup finds its event, since it
+  /// carries only the slot's id.
+  Event? eventForSlot(String slotId) {
+    final slot = slotById(slotId);
+    return slot == null ? null : eventById(slot.eventId);
+  }
+
   // ---------------------------------------------------------------- balances
 
   /// A family's hours position for the current season.

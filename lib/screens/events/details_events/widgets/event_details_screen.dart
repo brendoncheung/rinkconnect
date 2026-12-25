@@ -132,10 +132,7 @@ class EventScreen extends ConsumerWidget {
                                   isMine: isMine,
                                   showTopDivider: i > 0,
                                   onTake: canClaim && signup == null
-                                      ? () => store.claimSlot(
-                                          slotId: slot.id,
-                                          eventId: event.id,
-                                        )
+                                      ? () => store.claimSlot(slotId: slot.id)
                                       : null,
                                   onSubmit: signup == null
                                       ? null

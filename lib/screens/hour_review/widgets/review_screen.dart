@@ -94,7 +94,7 @@ class ReviewScreen extends ConsumerWidget {
                         final person = club.personById(signup.personId);
                         final family = club.familyById(person.familyId);
                         final slot = club.slotById(signup.slotId);
-                        final event = club.eventById(signup.eventId);
+                        final event = club.eventForSlot(signup.slotId);
                         final hours = slot?.hours ?? 0;
                         final balance = club.balanceFor(family.id);
 

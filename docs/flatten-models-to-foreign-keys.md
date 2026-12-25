@@ -11,7 +11,7 @@
 ## Context
 
 `lib/models/` is already almost entirely foreign-key based — `Person.familyId`,
-`Signup.slotId` / `eventId` / `personId`, `SeasonMembership.familyId` are all plain
+`Signup.slotId` / `personId`, `SeasonMembership.familyId` are all plain
 id strings. **One field breaks the pattern:** `Event.volunteerSlots`
 (`event.dart:19`), a nested `List<VolunteerSlot>`.
 

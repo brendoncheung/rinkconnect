@@ -216,7 +216,6 @@ ClubState buildSeedState() {
     Signup(
       id: 'su-1',
       slotId: 's-fs-2',
-      eventId: 'e-fall-showcase',
       personId: kDemoParentId,
       state: SignupState.approved,
       approvedHours: 2,
@@ -224,7 +223,6 @@ ClubState buildSeedState() {
     Signup(
       id: 'su-2',
       slotId: 's-lts-2',
-      eventId: 'e-learn-to-skate',
       personId: 'p-sofia',
       state: SignupState.approved,
       approvedHours: 2,
@@ -233,7 +231,6 @@ ClubState buildSeedState() {
     Signup(
       id: 'su-3',
       slotId: 's-fs-1',
-      eventId: 'e-fall-showcase',
       personId: 'p-gabrielle',
       state: SignupState.submitted,
     ),
@@ -241,7 +238,6 @@ ClubState buildSeedState() {
     Signup(
       id: 'su-4',
       slotId: 's-fr-1',
-      eventId: 'e-fundraiser',
       personId: 'p-jane',
     ),
   ];

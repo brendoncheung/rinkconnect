@@ -129,7 +129,6 @@ class ClubStore extends Notifier<ClubState> {
   /// balance**. Nothing counts until the coordinator approves it.
   void claimSlot({
     required String slotId,
-    required String eventId,
     String? personId,
   }) {
     if (state.slotIsTaken(slotId)) return;
@@ -139,7 +138,6 @@ class ClubStore extends Notifier<ClubState> {
         Signup(
           id: _id('su'),
           slotId: slotId,
-          eventId: eventId,
           personId: personId ?? state.currentPersonId,
         ),
       ],

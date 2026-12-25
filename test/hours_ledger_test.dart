@@ -28,15 +28,12 @@ void main() {
   String openSlotId() =>
       container.read(clubStoreProvider).unfilledSlots.first.slot.id;
 
-  String eventIdForSlot(String slotId) =>
-      container.read(clubStoreProvider).slotById(slotId)!.eventId;
-
   test('claiming a slot does not move the balance', () {
     store().setRole(UserRole.parent);
     final before = approvedFor('f-cheung');
 
     final slotId = openSlotId();
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
 
     expect(
       approvedFor('f-cheung'),
@@ -55,7 +52,7 @@ void main() {
     final before = approvedFor('f-cheung');
 
     final slotId = openSlotId();
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
     store().submitHours(signup.id);
 
@@ -72,7 +69,7 @@ void main() {
 
     final slotId = openSlotId();
     final slotHours = container.read(clubStoreProvider).slotById(slotId)!.hours;
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
     store().submitHours(signup.id);
     store().approveSignup(signup.id);
@@ -85,7 +82,7 @@ void main() {
     final before = approvedFor('f-cheung');
 
     final slotId = openSlotId();
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
     store().submitHours(signup.id);
     store().approveSignup(signup.id, hours: 0.5);
@@ -98,7 +95,7 @@ void main() {
     final otherBefore = approvedFor('f-bearman');
 
     final slotId = openSlotId();
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
     store().submitHours(signup.id);
     store().approveSignup(signup.id);
@@ -115,7 +112,6 @@ void main() {
     final slotHours = container.read(clubStoreProvider).slotById(slotId)!.hours;
     store().claimSlot(
       slotId: slotId,
-      eventId: eventIdForSlot(slotId),
       personId: 'p-sofia',
     );
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
@@ -134,7 +130,7 @@ void main() {
     final before = approvedFor('f-cheung');
 
     final slotId = openSlotId();
-    store().claimSlot(slotId: slotId, eventId: eventIdForSlot(slotId));
+    store().claimSlot(slotId: slotId);
     final signup = container.read(clubStoreProvider).signupForSlot(slotId)!;
     store().releaseSlot(signup.id);
 

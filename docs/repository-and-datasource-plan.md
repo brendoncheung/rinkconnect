@@ -132,7 +132,7 @@ An abstract class with eight members:
 |---|---|---|
 | `fetchClub(String clubId)` | `Future<ClubData>` | the one read |
 | `createEvent({name, body, startTime, endTime, location, deadline, slots})` | `Future<Event>` | `slots` is `List<({String label, String timeRange, double hours})>` |
-| `claimSlot({slotId, eventId, personId})` | `Future<Signup>` | |
+| `claimSlot({slotId, personId})` | `Future<Signup>` | |
 | `releaseSlot(String signupId)` | `Future<void>` | |
 | `submitHours(String signupId)` | `Future<Signup>` | |
 | `approveSignup(String signupId, {double? hours})` | `Future<Signup>` | |

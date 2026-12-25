@@ -182,7 +182,7 @@ class _MyShiftsCard extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            '${club.eventById(signup.eventId)?.name ?? ''} · '
+                            '${club.eventForSlot(signup.slotId)?.name ?? ''} · '
                             '${club.personById(signup.personId).firstName}',
                             style: const TextStyle(
                               fontSize: 12.5,

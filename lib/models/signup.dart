@@ -7,7 +7,6 @@ import 'package:rinkconnect/models/signup_state.dart';
 class Signup {
   final String id;
   final String slotId;
-  final String eventId;
   final String personId;
   final SignupState state;
 
@@ -21,7 +20,6 @@ class Signup {
   const Signup({
     required this.id,
     required this.slotId,
-    required this.eventId,
     required this.personId,
     this.state = SignupState.pledged,
     this.approvedHours,
@@ -31,7 +29,6 @@ class Signup {
     return Signup(
       id: id,
       slotId: slotId,
-      eventId: eventId,
       personId: personId,
       state: state ?? this.state,
       approvedHours: approvedHours ?? this.approvedHours,
